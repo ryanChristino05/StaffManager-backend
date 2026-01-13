@@ -1,0 +1,228 @@
+FRONTEND – StaffManager App (React Native CLI + TypeScript)
+🎯 Objectif général du frontend
+
+Le frontend de StaffManager est une application mobile destinée à :
+
+permettre la connexion sécurisée des utilisateurs
+
+gérer l’authentification via JWT
+
+afficher des écrans différents selon :
+
+utilisateur connecté ou non
+
+rôle (plus tard : AdminRH / Employé)
+
+👉 Toute la sécurité et la logique métier restent côté backend.
+Le frontend consomme l’API.
+
+🧱 Architecture générale du frontend
+
+L’architecture est modulaire, scalable et proche du monde professionnel.
+
+src/
+├── api/
+├── services/
+├── context/
+├── navigation/
+├── auth/
+├── screens/
+├── types/
+└── App.tsx
+
+
+Chaque dossier a un rôle précis.
+
+1️⃣ api/ → Communication HTTP (Axios)
+
+👉 Parle directement au backend
+
+Contient :
+
+axiosInstance.ts
+
+instance Axios centralisée
+
+baseURL vers ton backend ASP.NET
+
+headers JSON
+
+futur interceptor JWT
+
+auth.api.ts
+
+employee.api.ts
+
+presence.api.ts
+
+service.api.ts
+
+📌 Aucune logique métier ici
+📌 Juste des appels HTTP (GET, POST, etc.)
+
+2️⃣ services/ → Logique frontend (pont API ↔ app)
+
+👉 Fait le lien entre l’API et l’application
+
+Exemple :
+
+auth.service.ts
+
+appelle auth.api.ts
+
+stocke le token (AsyncStorage)
+
+décode le JWT
+
+retourne des données propres à l’app
+
+📌 C’est ici que vit la logique frontend, pas dans les écrans.
+
+3️⃣ types/ → Typage TypeScript (modèles frontend)
+
+👉 Équivalent frontend des entités backend, mais :
+
+sans logique
+
+sans relations complexes
+
+adaptés à l’UI
+
+Exemples :
+
+auth.types.ts → JwtPayload, LoginRequest
+
+employee.types.ts
+
+presence.types.ts
+
+service.types.ts
+
+📌 Ces types représentent les données échangées, pas les entités EF.
+
+4️⃣ context/ → État global (AuthContext)
+
+👉 Cerveau de l’application
+
+AuthContext gère :
+
+l’utilisateur connecté (user)
+
+l’état de chargement (isLoading)
+
+login()
+
+logout()
+
+la lecture du token au démarrage
+
+📌 Une seule source de vérité pour l’authentification.
+
+5️⃣ navigation/ → Décision d’affichage
+
+👉 Décide quels écrans afficher
+
+AuthNavigator
+
+Login
+
+ChangePassword
+
+AppNavigator
+
+observe AuthContext
+
+affiche :
+
+loader si isLoading
+
+AuthNavigator si user == null
+
+(plus tard : Admin / Employé)
+
+📌 La navigation ne contient aucune logique métier.
+
+6️⃣ auth/ → Écrans d’authentification
+
+👉 UI uniquement
+
+LoginScreen.tsx
+
+ChangePasswordScreen.tsx
+
+📌 Ils :
+
+lisent AuthContext
+
+appellent login()
+
+n’accèdent jamais directement à l’API
+
+7️⃣ screens/ → Écrans métier (plus tard)
+
+Séparés par rôle :
+
+screens/
+├── admin/
+└── employee/
+
+
+📌 Pas encore implémentés (volontairement).
+
+8️⃣ App.tsx → Point d’entrée de l’app
+<AuthProvider>
+  <AppNavigator />
+</AuthProvider>
+
+
+👉 Ordre clair :
+
+AuthProvider (initialise l’auth)
+
+AppNavigator (décide quoi afficher)
+
+🔁 Flux global actuel (authentification)
+App.tsx
+  ↓
+AuthProvider
+  ↓ checkToken (AsyncStorage)
+  ↓
+AppNavigator
+  ↓
+AuthNavigator
+  ↓
+LoginScreen
+
+
+Quand login réussit :
+
+LoginScreen
+  ↓
+AuthContext.login()
+  ↓
+AuthService
+  ↓
+Backend ASP.NET
+  ↓
+JWT → setUser()
+  ↓
+AppNavigator change d’écran automatiquement
+
+✅ État actuel du frontend
+
+✔ Architecture propre
+✔ AuthContext fonctionnel
+✔ Navigation cohérente
+✔ Séparation claire des responsabilités
+✔ Prêt pour :
+
+rôles
+
+pointage
+
+CRUD admin
+
+🧠 Conclusion (comme un projet sérieux)
+
+Le frontend de StaffManager est structuré comme une application mobile professionnelle, avec une séparation nette entre UI, logique, état global et communication API.
+L’authentification est centralisée, sécurisée et extensible.

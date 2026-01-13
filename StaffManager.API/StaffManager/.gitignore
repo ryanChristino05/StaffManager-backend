@@ -1,0 +1,72 @@
+# .gitignore pour le backend StaffManager (.NET 10)
+
+# Build outputs
+bin/
+obj/
+out/
+publish/
+
+# Visual Studio / IDE
+.vs/
+.vscode						
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Rider
+.idea/
+
+# NuGet / packages
+packages/
+*.nupkg
+
+# Logs / runtime
+*.log
+logs/
+*.trace
+*.stackdump
+
+# EF / DB files
+*.mdf
+*.ldf
+*.sqlite
+*.db
+
+# Secrets / configuration locaux (NE PAS committer)
+appsettings.json
+appsettings.Development.json
+appsettings.Production.json
+appsettings.*.Secrets.json
+secrets.json
+secrets.*
+
+# Debug / symbols / binaries
+*.dll
+*.exe
+*.pdb
+
+# Publish artifacts
+*.Publish.xml
+
+# Temporary / editor
+*.tmp
+*.temp
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Certificates / keys
+*.pfx
+*.pem
+*.key
+*.cert
+
+# EF migrations build artifacts
+**/Migrations/**/bin/
+**/Migrations/**/obj/
+
+# Optional: keep launch settings out of repo
+Properties/launchSettings.json

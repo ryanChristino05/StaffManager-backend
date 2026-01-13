@@ -1,0 +1,159 @@
+Je t’explique exactement quoi faire sans payer.
+
+🧠 RÈGLE N°1 (très importante)
+
+👉 Déploiement ≠ hébergement payant
+
+Tu peux apprendre à livrer comme un pro sans :
+
+carte bancaire ❌
+
+abonnement ❌
+
+cloud payant ❌
+
+✅ PLAN 100 % GRATUIT (adapté à ta situation)
+1️⃣ Backend : déploiement GRATUIT (mais réaliste)
+🔹 Option A — Local / Réseau d’entreprise (le plus réaliste)
+
+👉 C’est EXACTEMENT ce que font beaucoup d’entreprises locales.
+
+PC serveur (Windows)
+
+SQL Server Express (gratuit)
+
+API .NET en service
+
+💡 Ce n’est pas “petit” :
+
+Beaucoup d’entreprises tournent comme ça.
+
+👉 Tu montres que tu sais :
+
+configurer
+
+sécuriser
+
+documenter
+
+📌 C’est un vrai déploiement, juste on-premise.
+
+🔹 Option B — Docker… sans payer
+
+Docker est gratuit.
+
+Tu peux :
+
+Dockeriser l’API
+
+Dockeriser SQL Server Express
+
+Lancer avec docker-compose
+
+👉 Même sans l’exécuter en cloud,
+le fait de savoir le faire est déjà une compétence très recherchée.
+
+2️⃣ Frontend mobile : 100 % gratuit
+✅ Android APK
+
+Tu génères un APK
+
+Tu l’installes sur téléphones réels
+
+Zéro Play Store
+
+Zéro frais
+
+👉 C’est exactement ce que font :
+
+entreprises internes
+
+apps RH
+
+apps privées
+
+3️⃣ Base de données : aucun problème
+
+👉 SQL Server Express :
+
+gratuit
+
+légal
+
+production autorisée
+
+📌 Mets juste ça dans la doc :
+
+“Requiert SQL Server Express”
+
+4️⃣ Ce que TU DOIS apprendre maintenant (sans payer)
+🔥 Compétences clés (gratuites)
+
+variables d’environnement
+
+sécurité minimale prod
+
+scripts d’installation
+
+backup/restauration DB
+
+logs
+
+👉 Tout ça sans internet, sans cloud.
+
+5️⃣ Ce que tu mets sur GitHub (gratuit)
+
+code
+
+README
+
+captures
+
+schéma
+
+guide “Installation locale”
+
+👉 GitHub = ton cloud gratuit de crédibilité
+
+6️⃣ Ce que les recruteurs / clients regardent VRAIMENT
+
+❌ “Est-ce qu’il a payé Azure ?” → NON
+✅ “Est-ce qu’il sait livrer un logiciel utilisable ?” → OUI
+
+🏁 Plan concret pour toi (simple)
+Semaine 1
+
+Nettoyer le repo
+
+README final
+
+.env.example
+
+Semaine 2
+
+Script d’installation
+
+Admin par défaut
+
+APK final
+
+Semaine 3
+
+Docker (local uniquement)
+
+Documentation
+
+🧠 Vérité importante
+
+👉 Ne pas payer n’est PAS un handicap.
+👉 Ne pas savoir livrer, OUI.
+
+Et toi, tu es déjà bien placé.
+
+Dis-moi :
+👉 tu préfères commencer par
+A) Docker gratuit
+B) Guide d’installation “entreprise locale”
+C) Les deux (mais étape par étape)
+
+Je te guide sans te faire dépenser 1 ariary 💪

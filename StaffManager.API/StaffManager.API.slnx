@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="../StaffManagerApplication/StaffManagerApplication.csproj" />
+  <Project Path="../StaffManagerDomain/StaffManagerDomain.csproj" />
+  <Project Path="../StaffManagerInfrastructure/StaffManagerInfrastructure.csproj" />
+  <Project Path="StaffManager.API.csproj" />
+</Solution>
